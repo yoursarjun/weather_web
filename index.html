@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+}
+
+.search-section{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.search-input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:16px;
+}
+
+.search-btn{
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    background:#222;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.search-btn:hover{
+    opacity:0.9;
+}
+
+.weather-card{
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    color:white;
+    margin-bottom:20px;
+}
+
+.city-name{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.weather-icon{
+    width:100px;
+    height:100px;
+    margin:10px auto;
+    display:block;
+}
+
+.temperature{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+.weather-description{
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+.date-time{
+    margin-bottom:20px;
+}
+
+.current-date,
+.current-time{
+    margin:5px 0;
+}
+
+.sun-info{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.sunrise-box,
+.sunset-box{
+    flex:1;
+    background:rgba(255,255,255,0.15);
+    padding:15px;
+    border-radius:12px;
+}
+
+.air-quality-card{
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:20px;
+    color:white;
+}
+
+.air-quality-card h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.air-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.air-item{
+    background:rgba(255,255,255,0.15);
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.air-item span{
+    display:block;
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.air-item p{
+    font-size:18px;
+}
+
+@media(max-width:500px){
+
+    .search-section{
+        flex-direction:column;
+    }
+
+    .sun-info{
+        flex-direction:column;
+    }
+
+    .air-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="search-section">
+        <input type="text" class="search-input" placeholder="Enter City Name">
+        <button class="search-btn" onclick="Weathersearch()">Search</button>
+    </div>
+
+    <div class="weather-card">
+
+        <h2 class="city-name">Vijayawada</h2>
+
+        <img src="https://cdn-icons-png.flaticon.com/512/869/869869.png"
+             class="weather-icon"
+             alt="Weather Icon">
+
+        <h1 class="temperature">32 </h1>
+
+        <p class="weather-description">Clear Sky</p>
+
+        <div class="date-time">
+            <p class="current-date">15 June 2026</p>
+            <p class="current-time">10:30 AM</p>
+        </div>
+
+        <div class="sun-info">
+
+            <div class="sunrise-box">
+                <h3>🌅 Sunrise</h3>
+                <p class="sunrise-time">06:00 AM</p>
+            </div>
+
+            <div class="sunset-box">
+                <h3>🌇 Sunset</h3>
+                <p class="sunset-time">06:45 PM</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="air-quality-card">
+
+        <h2>Air Quality</h2>
+
+        <div class="air-grid">
+
+            <div class="air-item">
+                <span>CO</span>
+                <p class="co-value">0</p>
+            </div>
+
+            <div class="air-item">
+                <span>NO</span>
+                <p class="no-value">0</p>
+            </div>
+
+            <div class="air-item">
+                <span>NO₂</span>
+                <p class="no2-value">0</p>
+            </div>
+
+            <div class="air-item">
+                <span>O₃</span>
+                <p class="o3-value">0</p>
+            </div>
+
+            <div class="air-item">
+                <span>SO₂</span>
+                <p class="so2-value">0</p>
+            </div>
+
+            <div class="air-item">
+                <span>PM2.5</span>
+                <p class="pm25-value">0</p>
+            </div>
+
+            <div class="air-item">
+                <span>PM10</span>
+                <p class="pm10-value">0</p>
+            </div>
+
+            <div class="air-item">
+                <span>NH₃</span>
+                <p class="nh3-value">0</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+<script>
+    function formatTimestamp(timestamp) {
+    const date = new Date(timestamp * 1000); // convert seconds to milliseconds
+
+    return date.toLocaleString(); // e.g. "6/15/2026, 11:31:23 PM"
+}
+
+ 
+ async function Weathersearch(){
+     let city_name=document.getElementsByClassName('search-input')[0].value;
+      
+    let api_data=await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city_name}&appid=18a44c1d4ad79abeb260c1a93e84a77a&units=metric`)
+    let Formatted_api=await api_data.json();
+    let cityname_api=Formatted_api.name;
+    document.getElementsByClassName('city-name')[0].innerText=cityname_api;
+    let temp=Formatted_api.main.temp;
+    document.getElementsByClassName('temperature')[0].innerText=temp + " °C";
+    let Sky_desc=Formatted_api.weather[0].description;
+    document.getElementsByClassName('weather-description')[0].innerText=Sky_desc;
+    let sunrise_api=Formatted_api.sys.sunrise;
+
+    let sunset_api=Formatted_api.sys.sunset;
+
+    let Currenttime_api=Formatted_api.dt;
+
+    let Formatted_sunrise=formatTimestamp(sunrise_api);
+    let Formatted_sunset=formatTimestamp(sunset_api);
+    let Formatted_Currenttime=formatTimestamp(Currenttime_api);
+     
+    let Format_sunrise=Formatted_sunrise.split(',');
+    let Format_sunset=Formatted_sunset.split(',');
+    let Format_time=Formatted_Currenttime.split(',');
+     
+
+    document.getElementsByClassName('current-date')[0].innerText=Format_time;
+    document.getElementsByClassName('current-time')[0].innerText=Format_time;
+    document.getElementsByClassName('sunrise-time')[0].innerText=Format_sunrise;
+    document.getElementsByClassName('sunset-time')[0].innerText=Format_sunset; 
+    
+    //Air  Quality
+    let lat=Formatted_api.coord.lat;
+    let lon=Formatted_api.coord.lon;
+    console.log(lat,lon);
+     
+    let Air_quality_api=await  fetch(`https://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=18a44c1d4ad79abeb260c1a93e84a77a`);
+    let air_data= await Air_quality_api.json();
+    //console.log(innerText=air_data[1].components.co);
+     document.getElementsByClassName('co-value')[0].innerText=air_data.list[0].components.co;
+     document.getElementsByClassName('no-value')[0].innerText=air_data.list[0].components.no;
+     document.getElementsByClassName('no2-value')[0].innerText=air_data.list[0].components.no2;
+     document.getElementsByClassName('o3-value')[0].innerText=air_data.list[0].components.o3;
+     document.getElementsByClassName('so2-value')[0].innerText=air_data.list[0].components.so2;
+     document.getElementsByClassName('pm25-value')[0].innerText=air_data.list[0].components.pm2_5;
+     document.getElementsByClassName('pm10-value')[0].innerText=air_data.list[0].components.pm10;
+     document.getElementsByClassName('nh3-value')[0].innerText=air_data.list[0].components.nh3;
+     
+     
+ 
+
+
+  }
+
+
+
+</script>
+</html>
